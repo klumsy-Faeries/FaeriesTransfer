@@ -1,0 +1,179 @@
+# slots start at 0 top-left, 9 per row
+
+turn-in:
+  title: "<dark_green><bold>Cosmetic Turn-In</bold></dark_green> <dark_gray>- <gold>{balance} coins"
+  rows: 6
+  # deposit slots, "a-b" ranges ok
+  deposit-slots: ["0-35"]
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  # {value} each, {total} stack, {amount}
+  deposited-lore:
+    - ""
+    - "<gray>Value: <gold>{value} coins</gold> each"
+    - "<gray>Stack: <gold>{total} coins</gold> <dark_gray>(x{amount})"
+    - "<yellow>Click to take back"
+  buttons:
+    # {count} items, {stacks} stacks, {total} coins, {items} multi-line summary, {balance}, {after}
+    confirm:
+      slot: 49
+      material: LIME_DYE
+      name: "<green><bold>Confirm Turn-In</bold>"
+      lore:
+        - "<gray>You will hand in:"
+        - "{items}"
+        - ""
+        - "<gray>Items taken: <white>{count}</white>"
+        - "<gray>Coins paid: <gold>{total}</gold>"
+        - "<gray>Balance after: <gold>{after}</gold>"
+        - ""
+        - "<red>This cannot be undone."
+        - "<yellow>Click to confirm"
+    confirm-empty:
+      slot: 49
+      material: GRAY_DYE
+      name: "<gray>Nothing to turn in"
+      lore:
+        - "<gray>Click eligible cosmetics in your"
+        - "<gray>inventory to add them."
+    processing:
+      slot: 49
+      material: CLOCK
+      name: "<yellow>Processing..."
+      lore:
+        - "<gray>Please wait."
+    return-all:
+      slot: 45
+      material: BARRIER
+      name: "<red>Return everything"
+      lore:
+        - "<gray>Puts every item back in your inventory."
+    shop:
+      slot: 51
+      material: EMERALD
+      name: "<aqua>Open the Coin Shop"
+      lore:
+        - "<gray>Spend your Cosmetic Coins."
+    balance:
+      slot: 53
+      material: SUNFLOWER
+      name: "<gold>Your balance"
+      lore:
+        - "<gold>{balance} coins"
+    # {cooldown} = remaining cooldown or "Ready", {daily_earned}, {daily_cap}, {daily_remaining}
+    info:
+      slot: 47
+      material: BOOK
+      name: "<white>How it works"
+      lore:
+        - "<gray>Click cosmetics in your inventory to add them."
+        - "<gray>Left click adds the stack, right click adds one."
+        - "<gray>Click an item up here to take it back."
+        - ""
+        - "<gray>Cooldown: <white>{cooldown}"
+        - "<gray>Earned today: <gold>{daily_earned}</gold><gray>/<gold>{daily_cap}"
+  # line format for {items} in confirm button
+  summary-line: "<gray>- <white>{amount}x {id}</white> <dark_gray>= <gold>{total}"
+
+shop:
+  title: "<dark_purple><bold>Coin Shop</bold></dark_purple> <dark_gray>- <gold>{balance} coins"
+  rows: 3
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  buttons:
+    balance:
+      slot: 26
+      material: SUNFLOWER
+      name: "<gold>Your balance"
+      lore:
+        - "<gold>{balance} coins"
+    turn-in:
+      slot: 18
+      material: CHEST
+      name: "<green>Turn in cosmetics"
+      lore:
+        - "<gray>Trade cosmetics for coins."
+    previous-page:
+      slot: 21
+      material: ARROW
+      name: "<yellow>Previous page"
+    next-page:
+      slot: 23
+      material: ARROW
+      name: "<yellow>Next page"
+  # shown when they can't afford it, {missing}
+  cannot-afford-lore:
+    - ""
+    - "<red>You need {missing} more coins."
+  # shown when limit reached
+  limit-reached-lore:
+    - ""
+    - "<red>Purchase limit reached."
+
+purchase-confirm:
+  title: "<dark_purple><bold>Confirm purchase</bold>"
+  rows: 3
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  # {quantity} {price} {total}
+  preview-slot: 13
+  preview-lore:
+    - ""
+    - "<gray>Quantity: <white>{quantity}"
+    - "<gray>Unit price: <gold>{price} coins"
+    - "<gray>Total: <gold>{total} coins"
+  buttons:
+    minus-ten:
+      slot: 9
+      material: RED_STAINED_GLASS_PANE
+      name: "<red>-10"
+    minus-one:
+      slot: 10
+      material: RED_STAINED_GLASS_PANE
+      name: "<red>-1"
+    plus-one:
+      slot: 16
+      material: LIME_STAINED_GLASS_PANE
+      name: "<green>+1"
+    plus-ten:
+      slot: 17
+      material: LIME_STAINED_GLASS_PANE
+      name: "<green>+10"
+    # {quantity} {name} {price} {total} {balance} {after}
+    confirm:
+      slot: 22
+      material: LIME_DYE
+      name: "<green><bold>Confirm purchase</bold>"
+      lore:
+        - "<gray>Buy <white>{quantity}x {name}</white>"
+        - "<gray>Total: <gold>{total} coins"
+        - "<gray>Balance now: <gold>{balance}"
+        - "<gray>Balance after: <gold>{after}"
+        - ""
+        - "<yellow>Click to confirm"
+    # {missing} {total} {balance}
+    cannot-afford:
+      slot: 22
+      material: BARRIER
+      name: "<red>Not enough coins"
+      lore:
+        - "<gray>Total: <gold>{total} coins"
+        - "<gray>Your balance: <gold>{balance}"
+        - "<red>You need {missing} more coins."
+    processing:
+      slot: 22
+      material: CLOCK
+      name: "<yellow>Processing..."
+    cancel:
+      slot: 18
+      material: BARRIER
+      name: "<red>Back to shop"
+    balance:
+      slot: 26
+      material: SUNFLOWER
+      name: "<gold>Your balance"
+      lore:
+        - "<gold>{balance} coins"

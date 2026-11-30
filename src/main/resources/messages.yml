@@ -1,0 +1,85 @@
+prefix: "<gradient:#ff9ff3:#f368e0>Cosmetics</gradient> <dark_gray>» <reset>"
+
+general:
+  no-permission: "<red>You don't have permission to do that."
+  players-only: "<red>Only players can use this command."
+  player-not-found: "<red>No player named <white>{player}</white> was found."
+  storage-unavailable: "<red>The coin storage is unavailable right now. Please try again in a moment."
+  invalid-number: "<red>'<white>{input}</white>' is not a valid number."
+  reloaded: "<green>Configuration reloaded."
+  menus-closed-for-reload: "<yellow>The menu was closed because the configuration was reloaded."
+
+balance:
+  own: "<gray>You have <gold>{balance} Cosmetic Coins</gold>."
+  other: "<gray><white>{player}</white> has <gold>{balance} Cosmetic Coins</gold>."
+
+turn-in:
+  not-nexo-item: "<red>That isn't a cosmetic item."
+  blocked: "<red>That cosmetic cannot be turned in."
+  wrong-material: "<red>That type of item cannot be turned in here."
+  no-value: "<red>That cosmetic has no turn-in value."
+  menu-full: "<red>The turn-in menu is full. Confirm or take something back first."
+  inventory-full: "<red>Your inventory is full."
+  nothing-selected: "<red>Add some cosmetics first."
+  busy: "<red>Please wait, your previous turn-in is still being processed."
+  # {count} items, {total} coins, {balance} new balance
+  success: "<green>You turned in <white>{count}</white> item(s) for <gold>{total} coins</gold>. Balance: <gold>{balance}</gold>."
+  cooldown: "<red>You can turn in again in <white>{time}</white>."
+  daily-cap: "<red>You have reached today's limit of <gold>{cap} coins</gold>. <gray>You can still earn <gold>{remaining}</gold> today."
+  failed-returned: "<red>Something went wrong, your items have been returned."
+  failed-stored: "<red>Something went wrong. Your items are safe and will be returned shortly; use <white>/coins claim</white> if they don't show up."
+  items-returned: "<gray>Your items were returned to your inventory."
+  items-stored: "<yellow>Your inventory was full, so <white>{count}</white> item(s) were kept safe. Use <white>/coins claim</white> to receive them."
+  item-changed: "<red>One of the items is no longer eligible and was returned."
+
+shop:
+  entry-not-found: "<red>That shop entry no longer exists."
+  cannot-afford: "<red>You need <gold>{missing}</gold> more coins for that."
+  limit-per-day: "<red>You can only buy <white>{limit}</white> of those per day. <gray>Remaining today: <white>{remaining}</white>."
+  limit-lifetime: "<red>You can only buy <white>{limit}</white> of those in total. <gray>Remaining: <white>{remaining}</white>."
+  inventory-space: "<red>You need <white>{slots}</white> free inventory slot(s) for that reward."
+  busy: "<red>Please wait, your previous purchase is still being processed."
+  # {quantity} {name} {total} {balance}
+  success: "<green>You bought <white>{quantity}x {name}</white> for <gold>{total} coins</gold>. Balance: <gold>{balance}</gold>."
+  failed: "<red>The purchase could not be completed. No coins were taken."
+  reward-stored: "<yellow>Your inventory was full. <white>{count}</white> reward item(s) were kept safe, use <white>/coins claim</white> to receive them."
+
+pending:
+  delivered: "<green>You received <white>{count}</white> item(s) that were waiting for you."
+  nothing: "<gray>Nothing is waiting for you."
+  inventory-full: "<red>Free up some inventory space and run <white>/coins claim</white> again."
+
+admin:
+  gave: "<green>Gave <gold>{amount} coins</gold> to <white>{player}</white>. New balance: <gold>{balance}</gold>."
+  took: "<green>Took <gold>{amount} coins</gold> from <white>{player}</white>. New balance: <gold>{balance}</gold>."
+  set: "<green>Set <white>{player}</white>'s balance to <gold>{balance} coins</gold>."
+  received: "<gray>An admin adjusted your balance. New balance: <gold>{balance} coins</gold>."
+  history-header: "<gold>History of <white>{player}</white> <gray>(page {page}/{pages})"
+  history-line: "<dark_gray>[{time}] <white>{type}</white> <gray>{delta} <dark_gray>-> <gold>{balance}</gold> <gray>{details}"
+  history-empty: "<gray>No transactions found."
+  check-no-item: "<red>Hold the item you want to check in your main hand."
+  check-not-nexo: "<red>The item in your hand is not a Nexo item, so it can never be turned in."
+  # {id} {file} {material} {verdict}
+  check-result: "<gold>{id}</gold> <gray>(file: <white>{file}</white>, type: <white>{material}</white>) <dark_gray>-> {verdict}"
+  # {value} {matched}
+  verdict-eligible: "<green>eligible, {value} coins each <dark_gray>[{matched}]"
+  verdict-blocked: "<red>blocked <dark_gray>[{matched}]"
+  verdict-wrong-material: "<red>type not allowed <dark_gray>[{matched}]"
+  verdict-no-value: "<yellow>no value, not eligible"
+  # {count} {pattern} {more}
+  find-header: "<gold>{count}</gold> <gray>Nexo item(s) match <white>{pattern}</white>{more}"
+  find-more: " <dark_gray>(showing the first {shown})"
+  # {id} {file} {material} {verdict}
+  find-line: "<gray>- <white>{id}</white> <dark_gray>({file}, {material}) -> {verdict}"
+  find-none: "<gray>No Nexo items match <white>{pattern}</white>. Nexo may still be loading its items."
+  usage: "<gold>CosmeticCoins admin:<newline><yellow>/cosmeticcoins give <player> <amount><newline><yellow>/cosmeticcoins take <player> <amount><newline><yellow>/cosmeticcoins set <player> <amount><newline><yellow>/cosmeticcoins balance <player><newline><yellow>/cosmeticcoins history <player> [page]<newline><yellow>/cosmeticcoins check <gray>- shows the Nexo id, file and turn-in value of the item in your hand<newline><yellow>/cosmeticcoins find <pattern> <gray>- lists Nexo ids matching a pattern<newline><yellow>/cosmeticcoins reload"
+
+sounds:
+  # Format: "key volume pitch" using resource keys, e.g. "minecraft:entity.player.levelup 1.0 1.2"
+  menu-open: "minecraft:block.chest.open 0.6 1.2"
+  click: "minecraft:ui.button.click 0.5 1.0"
+  deposit: "minecraft:entity.item.pickup 0.7 1.4"
+  reject: "minecraft:entity.villager.no 0.8 1.0"
+  turn-in-success: "minecraft:entity.player.levelup 1.0 1.2"
+  purchase-success: "minecraft:entity.experience_orb.pickup 1.0 1.0"
+  error: "minecraft:block.note_block.bass 1.0 0.6"

@@ -1,0 +1,56 @@
+# CosmeticCoins config
+# Text uses MiniMessage, & codes also work
+
+# must be different on every server
+server-name: "server-1"
+
+database:
+  # MARIADB or MYSQL
+  type: MARIADB
+  host: "127.0.0.1"
+  port: 3306
+  database: "cosmeticcoins"
+  username: "cosmeticcoins"
+  password: "change-me"
+  table-prefix: "cc_"
+  pool-size: 8
+  connection-timeout-ms: 8000
+  properties:
+    useSSL: "false"
+    characterEncoding: "utf8"
+  # if set, overrides host/port/database/properties
+  jdbc-url: ""
+
+balance-cache:
+  # how often online players' balances are re-read from the db
+  refresh-seconds: 20
+
+turn-in:
+  # 0 = off
+  cooldown-seconds: 0
+  # max coins per day from turn-ins, -1 = off
+  daily-cap: -1
+  daily-reset-timezone: "UTC"
+  npc:
+    enabled: true
+    scoreboard-tag: "cosmetic_turnin"
+
+shop:
+  npc:
+    enabled: true
+    scoreboard-tag: "cosmetic_shop"
+  default-max-per-purchase: 64
+  require-inventory-space: true
+
+pending:
+  # delay before giving stored items on join (lets inv sync plugins load first)
+  delivery-delay-ticks: 60
+
+logging:
+  database: true
+  file: true
+  console: false
+
+coin-format:
+  # "," -> 12,500   "" -> 12500
+  grouping: ","

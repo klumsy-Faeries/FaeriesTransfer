@@ -1,0 +1,74 @@
+# Shop entries, /cosmeticcoins reload after editing
+# reward commands run from console: {player} {uuid} {amount} {entry} {price} {total}
+# reward items: "nexo:<id> <amount>" or "<MATERIAL> <amount>"
+# limit -1 = unlimited
+
+entries:
+  cosmetic_key:
+    page: 1
+    slot: 11
+    name: "Cosmetic Crate Key"
+    description:
+      - "<gray>Opens the <light_purple>Cosmetic Crate</light_purple>."
+      - ""
+      - "<gray>Price: <gold>{price} coins</gold>"
+      - "<yellow>Click to purchase"
+    icon:
+      material: TRIPWIRE_HOOK
+      glow: true
+    price: 400
+    max-per-purchase: 64
+    limit:
+      per-day: -1
+      lifetime: -1
+    reward:
+      items: []
+      commands:
+        - "cratekey give {player} cosmetic {amount}"
+      commands-per-unit: false
+
+  wraps_key:
+    page: 1
+    slot: 13
+    name: "Wraps Crate Key"
+    description:
+      - "<gray>Opens the <aqua>Wraps Crate</aqua>."
+      - ""
+      - "<gray>Price: <gold>{price} coins</gold>"
+      - "<yellow>Click to purchase"
+    icon:
+      material: TRIPWIRE_HOOK
+      glow: true
+    price: 400
+    max-per-purchase: 64
+    limit:
+      per-day: -1
+      lifetime: -1
+    reward:
+      items: []
+      commands:
+        - "cratekey give {player} wraps {amount}"
+      commands-per-unit: false
+
+  legacy_key:
+    page: 1
+    slot: 15
+    name: "Legacy Crate Key"
+    description:
+      - "<gray>Opens the <gold>Legacy Crate</gold>."
+      - ""
+      - "<gray>Price: <gold>{price} coins</gold>"
+      - "<yellow>Click to purchase"
+    icon:
+      material: TRIPWIRE_HOOK
+      glow: true
+    price: 100
+    max-per-purchase: 64
+    limit:
+      per-day: -1
+      lifetime: -1
+    reward:
+      items: []
+      commands:
+        - "cratekey give {player} legacy {amount}"
+      commands-per-unit: false

@@ -1,0 +1,37 @@
+# Turn-in values, matched by nexo item id
+# order: materials > blocked > items > groups > default-value
+# patterns: * and ?  e.g. "hat_*", "*_wrap"
+# use /cosmeticcoins check or /cosmeticcoins find <pattern> to see ids
+
+# vanilla types allowed in the menu, empty = all
+materials:
+  allowed: []
+  #  - LEATHER_HORSE_ARMOR
+  #  - PAPER
+  blocked: []
+  #  - SHEARS
+
+# value for any nexo item not matched below, -1 = not accepted
+# careful, this includes furniture/tools etc
+default-value: 100
+
+items:
+  # golden_crown: 250
+  # old_hat: -1
+
+groups:
+  # rare_cosmetics:
+  #   value: 250
+  #   match:
+  #     - "rare_*"
+  #   files:
+  #     - "cosmetics/rare"
+
+blocked:
+  - "wrap_*"
+  - "*_wrap"
+  - "wraps_*"
+
+# nexo item files (without .yml)
+blocked-files: []
+  # - "furniture"

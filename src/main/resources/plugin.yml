@@ -1,0 +1,104 @@
+name: CosmeticCoins
+version: '${version}'
+main: com.faeries.cosmeticcoins.CosmeticCoinsPlugin
+api-version: '${apiVersion}'
+description: Turn in Nexo cosmetics for Cosmetic Coins and spend them in a configurable shop.
+author: Faeries
+folia-supported: true
+depend: [Nexo]
+softdepend: [PlaceholderAPI]
+libraries:
+  - com.zaxxer:HikariCP:${hikariVersion}
+  - org.mariadb.jdbc:mariadb-java-client:${mariadbDriverVersion}
+  - com.mysql:mysql-connector-j:${mysqlDriverVersion}
+
+commands:
+  turnin:
+    description: Open the cosmetic turn-in menu.
+    usage: /turnin
+    aliases: [cosmeticturnin, turn-in]
+  coinshop:
+    description: Open the Cosmetic Coin shop.
+    usage: /coinshop
+    aliases: [cshop, cosmeticshop]
+  coins:
+    description: Check your Cosmetic Coin balance or claim stored items.
+    usage: /coins [player|claim]
+    aliases: [ccoins, cosmeticcoinsbalance]
+  cosmeticcoins:
+    description: Cosmetic Coins administration.
+    usage: /cosmeticcoins <give|take|set|balance|history|check|find|reload>
+    aliases: [ccadmin]
+
+permissions:
+  cosmeticcoins.turnin:
+    description: Open the turn-in menu.
+    default: true
+  cosmeticcoins.shop:
+    description: Open the coin shop.
+    default: true
+  cosmeticcoins.balance:
+    description: Check your own balance.
+    default: true
+  cosmeticcoins.claim:
+    description: Receive stored items with /coins claim.
+    default: true
+  cosmeticcoins.balance.others:
+    description: Check other players' balances.
+    default: op
+  cosmeticcoins.bypass.cooldown:
+    description: Ignore the turn-in cooldown.
+    default: op
+  cosmeticcoins.bypass.dailycap:
+    description: Ignore the daily coin cap.
+    default: op
+  cosmeticcoins.bypass.shoplimits:
+    description: Ignore per-entry purchase limits.
+    default: op
+  cosmeticcoins.bypass.*:
+    default: op
+    children:
+      cosmeticcoins.bypass.cooldown: true
+      cosmeticcoins.bypass.dailycap: true
+      cosmeticcoins.bypass.shoplimits: true
+  cosmeticcoins.admin.give:
+    default: op
+  cosmeticcoins.admin.take:
+    default: op
+  cosmeticcoins.admin.set:
+    default: op
+  cosmeticcoins.admin.balance:
+    default: op
+  cosmeticcoins.admin.history:
+    default: op
+  cosmeticcoins.admin.check:
+    description: Inspect the Nexo id, file and turn-in value of the held item.
+    default: op
+  cosmeticcoins.admin.find:
+    description: Search Nexo item ids and their turn-in values.
+    default: op
+  cosmeticcoins.admin.reload:
+    default: op
+  cosmeticcoins.admin:
+    description: All admin commands.
+    default: op
+    children:
+      cosmeticcoins.admin.give: true
+      cosmeticcoins.admin.take: true
+      cosmeticcoins.admin.set: true
+      cosmeticcoins.admin.balance: true
+      cosmeticcoins.admin.history: true
+      cosmeticcoins.admin.check: true
+      cosmeticcoins.admin.find: true
+      cosmeticcoins.admin.reload: true
+      cosmeticcoins.balance.others: true
+  cosmeticcoins.*:
+    description: Everything.
+    default: op
+    children:
+      cosmeticcoins.turnin: true
+      cosmeticcoins.shop: true
+      cosmeticcoins.balance: true
+      cosmeticcoins.claim: true
+      cosmeticcoins.admin: true
+      cosmeticcoins.bypass.*: true
